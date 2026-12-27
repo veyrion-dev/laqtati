@@ -68,6 +68,15 @@ android {
         }
     }
 
+    // Release lint-vital is disabled: the AGP 9.3.1 lint analyzer itself
+    // crashes (NoSuchMethodError in JavaDocParser) analyzing
+    // webview_flutter_android, failing assembleRelease before any APK
+    // exists (CI runs #2/#5, 2026-12-27). flutter analyze + tests in CI
+    // remain the quality gate; revisit when the lint bug is fixed.
+    lint {
+        checkReleaseBuilds = false
+    }
+
     packaging {
         resources {
             excludes += listOf(
