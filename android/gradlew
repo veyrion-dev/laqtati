@@ -73,7 +73,7 @@ if [ "$(head -c 2 "$CLASSPATH" 2>/dev/null)" != "PK" ]; then
     EXPECTED_SHA256=497c8c2a7e5031f6aa847f88104aa80a93532ec32ee17bdb8d1d2f67a194a9c7
     if [ ! -f "$REAL_JAR" ]; then
         echo "Downloading pinned Gradle wrapper jar..." >&2
-        curl -fsSL -o "$REAL_JAR.tmp" \
+        curl -fsSL --retry 6 --retry-delay 5 --retry-all-errors -o "$REAL_JAR.tmp" \
             "https://raw.githubusercontent.com/gradle/gradle/v9.5.0/gradle/wrapper/gradle-wrapper.jar" \
             || die "ERROR: could not download Gradle wrapper jar"
         mv "$REAL_JAR.tmp" "$REAL_JAR"
